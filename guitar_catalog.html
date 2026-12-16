@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Мои Песни</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f4f6f8;--tx:#1a202c;--card:#fff;--acc:#3182ce;--acc2:#2b6cb0;--bd:#e2e8f0;
+  --sh:0 4px 6px -1px rgba(0,0,0,.1),0 2px 4px -1px rgba(0,0,0,.06);
+  --tagbg:#edf2f7;--tagtx:#4a5568;--genbg:#e9d8fd;--gentx:#553c9a;
+  --ug:#ed8936;--ug2:#dd6b20;
+  --font:'Inter',system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;
+}
+.dark-mode{
+  --bg:#1a202c;--tx:#f7fafc;--card:#2d3748;--acc:#63b3ed;--acc2:#4299e1;--bd:#4a5568;
+  --sh:0 4px 6px -1px rgba(0,0,0,.5);--tagbg:#4a5568;--tagtx:#e2e8f0;
+  --genbg:#44337a;--gentx:#e9d8fd;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--font);background:var(--bg);color:var(--tx);line-height:1.5;transition:.3s;padding:20px;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
+header{display:flex;justify-content:space-between;align-items:center;margin-bottom:24px;flex-wrap:wrap;gap:12px}
+.title-wrap{display:flex;align-items:center;gap:12px}
+.logo-svg{width:40px;height:40px;flex-shrink:0}
+.logo-img{width:40px;height:40px;border-radius:8px;object-fit:cover;flex-shrink:0}
+h1{font-size:1.6rem;font-weight:800;letter-spacing:-.02em}
+.hc{display:flex;gap:10px;flex-wrap:wrap}
+button{font-family:var(--font);background:var(--acc);color:#fff;border:none;padding:10px 16px;border-radius:8px;font-size:.95rem;font-weight:500;cursor:pointer;transition:.2s;display:flex;align-items:center;gap:6px;min-height:44px}
+button:hover{background:var(--acc2)}
+button.sec{background:var(--tagbg);color:var(--tx)}
+button.sec:hover{background:var(--bd)}
+.filters{background:var(--card);padding:20px;border-radius:12px;box-shadow:var(--sh);margin-bottom:24px;display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:16px}
+.fg{display:flex;flex-direction:column;gap:6px}
+.fg label{font-size:.75rem;font-weight:600;color:var(--tagtx);text-transform:uppercase;letter-spacing:.05em}
+input,select{font-family:var(--font);padding:12px;border:1px solid var(--bd);border-radius:8px;font-size:.95rem;background:var(--bg);color:var(--tx);min-height:44px;width:100%}
+input:focus,select:focus{outline:2px solid var(--acc);border-color:transparent}
+.rc{margin-bottom:16px;font-size:.9rem;color:var(--tagtx);font-weight:500}
+.err{background:#fed7d7;color:#9b2c2c;padding:16px;border-radius:8px;margin-bottom:20px;display:none;border:1px solid #fc8181;font-family:var(--font)}
+.dark-mode .err{background:#742a2a;color:#feb2b2;border-color:#9b2c2c}
+.err b{display:block;margin-bottom:6px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:20px}
+.card{background:var(--card);border-radius:12px;padding:20px;box-shadow:var(--sh);display:flex;flex-direction:column;gap:12px;transition:.2s;border:1px solid var(--bd)}
+.card:active{transform:scale(.98)}
+.ct{font-size:1.15rem;font-weight:700;line-height:1.3;letter-spacing:-.01em}
+.ca{font-size:.9rem;color:var(--tagtx);margin-top:4px;font-weight:500}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.tag{background:var(--tagbg);color:var(--tagtx);padding:4px 10px;border-radius:20px;font-size:.78rem;font-weight:600}
+.tag.genre{background:var(--genbg);color:var(--gentx)}
+.tag.capo{background:#fef3c7;color:#92400e}
+.dark-mode .tag.capo{background:#78350f;color:#fef3c7}
+.ug{margin-top:auto;display:block;text-align:center;background:var(--ug);color:#fff;text-decoration:none;padding:12px;border-radius:8px;font-weight:600;font-size:.95rem;transition:.2s}
+.ug:hover{background:var(--ug2)}
+#printArea{display:none}
+@media print{
+  body{background:#fff;color:#000;padding:0}
+  header,.filters,.grid,.rc,.err,.hc{display:none!important}
+  #printArea{display:block}
+  #printArea h2{font-size:1.2rem;margin-bottom:10px;font-family:var(--font)}
+  table{width:100%;border-collapse:collapse;font-size:10pt;font-family:var(--font)}
+  th,td{border:1px solid #999;padding:5px 7px;text-align:left;vertical-align:top}
+  th{background:#eee}
+  td a{color:#000;word-break:break-all}
+}
+@media(max-width:600px){.grid,.filters{grid-template-columns:1fr}h1{font-size:1.3rem}}
+</style>
+</head>
+<body>
+<header>
+  <div class="title-wrap">
+    <svg class="logo-svg" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <defs>
+        <radialGradient id="wood" cx="50%" cy="40%" r="55%">
+          <stop offset="0%" stop-color="#e8b878"/>
+          <stop offset="100%" stop-color="#a06830"/>
+        </radialGradient>
+      </defs>
+      <!-- корпус -->
+      <path d="M20 42 C 16 36, 18 28, 26 26 C 28 25.5, 36 25.5, 38 26 C 46 28, 48 36, 44 42 C 42 50, 38 56, 32 56 C 26 56, 22 50, 20 42 Z"
+            fill="url(#wood)" stroke="#6b4423" stroke-width="1.2"/>
+      <!-- звуковое отверстие -->
+      <circle cx="32" cy="40" r="4.5" fill="#3d2817" stroke="#6b4423" stroke-width=".6"/>
+      <!-- бридж -->
+      <rect x="27" y="50" width="10" height="2.5" rx=".5" fill="#3d2817"/>
+      <!-- гриф -->
+      <rect x="30" y="8" width="4" height="20" fill="#5a3a1e" stroke="#3d2817" stroke-width=".4"/>
+      <!-- лады -->
+      <line x1="30" y1="13" x2="34" y2="13" stroke="#d4c4a0" stroke-width=".5"/>
+      <line x1="30" y1="18" x2="34" y2="18" stroke="#d4c4a0" stroke-width=".5"/>
+      <line x1="30" y1="23" x2="34" y2="23" stroke="#d4c4a0" stroke-width=".5"/>
+      <!-- головка -->
+      <rect x="27" y="3" width="10" height="7" rx="1.5" fill="#6b4423" stroke="#3d2817" stroke-width=".5"/>
+      <!-- колки -->
+      <circle cx="29" cy="5" r="1.2" fill="#c0c0c0" stroke="#888" stroke-width=".3"/>
+      <circle cx="35" cy="5" r="1.2" fill="#c0c0c0" stroke="#888" stroke-width=".3"/>
+      <circle cx="29" cy="8" r="1.2" fill="#c0c0c0" stroke="#888" stroke-width=".3"/>
+      <circle cx="35" cy="8" r="1.2" fill="#c0c0c0" stroke="#888" stroke-width=".3"/>
+      <!-- струны -->
+      <line x1="30.5" y1="10" x2="30.5" y2="50" stroke="#f5e6c8" stroke-width=".3" opacity=".7"/>
+      <line x1="31.2" y1="10" x2="31.2" y2="50" stroke="#f5e6c8" stroke-width=".3" opacity=".7"/>
+      <line x1="31.9" y1="10" x2="31.9" y2="50" stroke="#f5e6c8" stroke-width=".3" opacity=".7"/>
+      <line x1="32.5" y1="10" x2="32.5" y2="50" stroke="#f5e6c8" stroke-width=".3" opacity=".7"/>
+      <line x1="33.1" y1="10" x2="33.1" y2="50" stroke="#f5e6c8" stroke-width=".3" opacity=".7"/>
+      <line x1="33.7" y1="10" x2="33.7" y2="50" stroke="#f5e6c8" stroke-width=".3" opacity=".7"/>
+    </svg>
+    <h1>Мои Песни</h1>
+  </div>
+  <div class="hc">
+    <button class="sec" onclick="resetAndUpdate()">🔄 Обновить / Сброс</button>
+    <button class="sec" onclick="toggleTheme()" id="themeBtn">🌙 Тема</button>
+    <button onclick="window.print()">🖨️ Печать</button>
+  </div>
+</header>
+<div class="err" id="errorBox"></div>
+<section class="filters">
+  <div class="fg" style="grid-column:1/-1"><label>Поиск (название или исполнитель)</label><input type="text" id="searchInput" placeholder="Например: High или Цой..."></div>
+  <div class="fg"><label>Язык</label><select id="langFilter"><option value="all">Все</option><option value="Русский">Русский</option><option value="Иностранный">Иностранный</option></select></div>
+  <div class="fg"><label>Жанр</label><select id="genreFilter"><option value="all">Все жанры</option></select></div>
+  <div class="fg"><label>Исполнитель</label><input type="text" id="artistFilter" list="artistsList" placeholder="Начните вводить..."><datalist id="artistsList"></datalist></div>
+  <div class="fg"><label>Период</label><select id="periodFilter"><option value="all">Все периоды</option></select></div>
+  <div class="fg"><label>Тональность</label><select id="keyFilter"><option value="all">Любая</option></select></div>
+  <div class="fg"><label>Каподастр</label><select id="capoFilter"><option value="all">Любой</option><option value="0">Без каподастра (0)</option><option value="2">2 лад</option><option value="3">3 лад</option><option value="4">4 лад</option><option value="5">5 лад</option><option value="6">6 ладов</option></select></div>
+</section>
+<div class="rc" id="resultsCount">Загрузка данных из таблицы…</div>
+<div class="grid" id="cardsContainer"></div>
+<div id="printArea"></div>
+
+<script>
+const SHEET_ID="1_Mf6KMJ8-vPDbF9JELh9k-Ny_tgPWGBf1O8VAGVjodo";
+const GID="787607222";
+let songsData=[],gotData=false,loadTimer=null;
+const container=document.getElementById('cardsContainer');
+const countEl=document.getElementById('resultsCount');
+const errorBox=document.getElementById('errorBox');
+const printArea=document.getElementById('printArea');
+
+function showError(h){errorBox.innerHTML=h;errorBox.style.display='block'}
+function hideError(){errorBox.style.display='none'}
+
+function reloadData(){
+  hideError();gotData=false;
+  countEl.textContent="Загрузка данных из таблицы…";
+  loadTimer=setTimeout(()=>{if(!gotData)showError('<b>⚠️ Данные не пришли за 8 сек.</b>Откройте в Google Таблице: «Настройки доступа» → «Все, у кого есть ссылка» → «Просмотр», затем «🔄 Обновить».');},8000);
+  const url=`https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:json;callback:__guitarSheetCallback&gid=${GID}&_=${Date.now()}`;
+  const s=document.createElement('script');s.src=url;
+  s.onerror=()=>{clearTimeout(loadTimer);if(!gotData)showError('<b>⚠️ Не удалось загрузить таблицу.</b>Проверьте интернет и публичный доступ («Все, у кого есть ссылка» → «Просмотр»).');};
+  document.body.appendChild(s);
+}
+function resetAndUpdate(){
+  document.getElementById('searchInput').value='';
+  document.getElementById('artistFilter').value='';
+  ['langFilter','genreFilter','periodFilter','keyFilter','capoFilter'].forEach(id=>document.getElementById(id).value='all');
+  reloadData();
+}
+window.__guitarSheetCallback=handleResponse;
+window.google=window.google||{};window.google.visualization=window.google.visualization||{};window.google.visualization.Query=window.google.visualization.Query||{};window.google.visualization.Query.setResponse=handleResponse;
+
+function handleResponse(r){
+  gotData=true;clearTimeout(loadTimer);
+  try{
+    if(r&&r.status==='error'){showError('<b>⚠️ Ошибка доступа Google.</b>«Настройки доступа» → «Все, у кого есть ссылка» → «Просмотр», затем «🔄 Обновить».');return;}
+    parseTable(r);
+    if(songsData.length===0){showError('<b>⚠️ Таблица загружена, но песен не найдено.</b>Проверьте лист gid='+GID+': 1‑я строка — заголовки, данные со 2‑й.');return;}
+    populateFilters();render();
+  }catch(e){showError('<b>⚠️ Ошибка обработки:</b> '+e.message);}
+}
+function cellText(row,idx){if(idx==null)return'';const c=row.c&&row.c[idx];if(!c)return'';let v=(c.f!=null&&c.f!=='')?c.f:c.v;return v==null?'':String(v).trim();}
+function cellLink(row,idx){if(idx==null)return'';const c=row.c&&row.c[idx];if(!c)return'';if(c.h)return String(c.h).trim();let v=(c.f!=null&&c.f!=='')?c.f:c.v;return v==null?'':String(v).trim();}
+
+function parseTable(r){
+  songsData=[];const t=r&&r.table;if(!t||!t.rows)return;
+  const cols=t.cols||[];const lab=i=>(cols[i]&&cols[i].label?String(cols[i].label).trim().toLowerCase():'');
+  const find=n=>cols.findIndex((c,i)=>n.includes(lab(i)));
+  let iT=find(['название','title']),iA=find(['исполнитель','artist']),iK=find(['тональность','key']),iC=find(['каподастр','capo']),iL=find(['язык','lang']),iG=find(['жанр','genre']),iP=find(['период','period']),iLn=find(['my tabs link','tabs link','ссылка','link']);
+  if(iT<0)iT=0;if(iA<0)iA=1;if(iK<0)iK=2;if(iC<0)iC=3;if(iL<0)iL=4;if(iG<0)iG=5;if(iP<0)iP=6;
+  if(iLn<0){for(let i=cols.length-1;i>=0;i--){if(cellLink(t.rows[0],i).includes('http')){iLn=i;break;}}if(iLn<0)iLn=cols.length-1;}
+  t.rows.forEach(row=>{
+    const title=cellText(row,iT);if(!title)return;
+    const artist=cellText(row,iA)||'Не указан';
+    let link=cellLink(row,iLn).split(' ??')[0].trim();
+    if(!/^https?:\/\//i.test(link)){const q=(title+' '+(artist!=='Не указан'?artist:'')).trim();link='https://www.ultimate-guitar.com/search.php?search_type=title&value='+encodeURIComponent(q);}
+    songsData.push({title,artist,key:cellText(row,iK)||'0',capo:cellText(row,iC)||'0',lang:cellText(row,iL)||'Иностранный',genre:cellText(row,iG)||'Поп/Рок',period:cellText(row,iP)||'2000-2020-е',link});
+  });
+}
+function populateFilters(){
+  const g=document.getElementById('genreFilter'),k=document.getElementById('keyFilter'),p=document.getElementById('periodFilter'),al=document.getElementById('artistsList');
+  g.innerHTML='<option value="all">Все жанры</option>';k.innerHTML='<option value="all">Любая</option>';p.innerHTML='<option value="all">Все периоды</option>';al.innerHTML='';
+  [...new Set(songsData.map(s=>s.genre).filter(Boolean))].sort().forEach(x=>{const o=document.createElement('option');o.value=x;o.textContent=x;g.appendChild(o)});
+  [...new Set(songsData.map(s=>s.key).filter(x=>x&&x!=='0'&&x!=='Не указана'))].sort().forEach(x=>{const o=document.createElement('option');o.value=x;o.textContent=x;k.appendChild(o)});
+  [...new Set(songsData.map(s=>s.period).filter(Boolean))].sort().forEach(x=>{const o=document.createElement('option');o.value=x;o.textContent=x;p.appendChild(o)});
+  [...new Set(songsData.map(s=>s.artist).filter(a=>a&&a!=='Не указан'))].sort().forEach(a=>{const o=document.createElement('option');o.value=a;al.appendChild(o)});
+}
+function getFiltered(){
+  const q=document.getElementById('searchInput').value.toLowerCase();
+  const lang=document.getElementById('langFilter').value,genre=document.getElementById('genreFilter').value,artist=document.getElementById('artistFilter').value.toLowerCase(),period=document.getElementById('periodFilter').value,key=document.getElementById('keyFilter').value,capo=document.getElementById('capoFilter').value;
+  return songsData.filter(s=>(s.title.toLowerCase().includes(q)||s.artist.toLowerCase().includes(q))&&(lang==='all'||s.lang===lang)&&(genre==='all'||s.genre===genre)&&(artist===''||s.artist.toLowerCase().includes(artist))&&(period==='all'||s.period===period)&&(key==='all'||s.key===key)&&(capo==='all'||s.capo===capo)).sort((a,b)=>a.lang!==b.lang?(a.lang==='Иностранный'?-1:1):a.title.localeCompare(b.title,'ru'));
+}
+function render(){
+  const f=getFiltered();
+  countEl.textContent=`Найдено песен: ${f.length}  (всего в таблице: ${songsData.length})`;
+  container.innerHTML='';
+  f.forEach(s=>{
+    const card=document.createElement('div');card.className='card';
+    card.innerHTML=`<div><div class="ct">${esc(s.title)}</div><div class="ca">${esc(s.artist)}</div></div>
+      <div class="tags"><span class="tag genre">${esc(s.genre)}</span><span class="tag">${esc(s.period)}</span>
+      ${s.key&&s.key!=='0'?`<span class="tag">Тональность: ${esc(s.key)}</span>`:''}
+      ${s.capo&&s.capo!=='0'?`<span class="tag capo">Каподастр: ${esc(s.capo)}</span>`:''}</div>
+      <a href="${s.link}" target="_blank" rel="noopener noreferrer" class="ug">🎸 Открыть аккорды</a>`;
+    container.appendChild(card);
+  });
+  buildPrintTable(f);
+}
+function buildPrintTable(f){
+  let h='<h2>🎸 Мои Песни — '+f.length+' песен</h2><table><thead><tr><th>Название</th><th>Исполнитель</th><th>Тональность</th><th>Каподастр</th><th>Жанр</th><th>Период</th><th>Ссылка</th></tr></thead><tbody>';
+  f.forEach(s=>{h+=`<tr><td>${esc(s.title)}</td><td>${esc(s.artist)}</td><td>${esc(s.key)}</td><td>${esc(s.capo)}</td><td>${esc(s.genre)}</td><td>${esc(s.period)}</td><td><a href="${s.link}">${esc(s.link)}</a></td></tr>`;});
+  printArea.innerHTML=h+'</tbody></table>';
+}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+['searchInput','langFilter','genreFilter','artistFilter','periodFilter','keyFilter','capoFilter'].forEach(id=>{document.getElementById(id).addEventListener('input',render);document.getElementById(id).addEventListener('change',render)});
+function toggleTheme(){document.body.classList.toggle('dark-mode');const d=document.body.classList.contains('dark-mode');localStorage.setItem('theme',d?'dark':'light');document.getElementById('themeBtn').textContent=d?'☀️ Тема':'🌙 Тема';}
+if(localStorage.getItem('theme')==='dark'){document.body.classList.add('dark-mode');document.getElementById('themeBtn').textContent='☀️ Тема';}
+reloadData();
+</script>
+</body>
+</html>
